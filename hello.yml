@@ -1,0 +1,11 @@
+- name: My first AAP playbook
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Where am I running?
+      ansible.builtin.shell: "id; hostname; head -2 /etc/os-release"
+      register: out
+
+    - name: Show it
+      ansible.builtin.debug:
+        var: out.stdout_lines
