@@ -8,4 +8,4 @@
 
     - name: Show it
       ansible.builtin.debug:
-        var: out.stdout_lines
+        var: out
