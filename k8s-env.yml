@@ -1,0 +1,27 @@
+- name: What does the Kubernetes credential inject?
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Show which K8S_AUTH variables exist (never print the token itself)
+      ansible.builtin.debug:
+        msg: "{{ item }} is {{ 'SET' if lookup('ansible.builtin.env', item) else 'not set' }}"
+      loop:
+        - K8S_AUTH_HOST
+        - K8S_AUTH_API_KEY
+        - K8S_AUTH_VERIFY_SSL
+        - K8S_AUTH_SSL_CA_CERT
+        - K8S_AUTH_KUBECONFIG
+
+    - name: Show the API host (not a secret)
+      ansible.builtin.debug:
+        msg: "{{ lookup('ansible.builtin.env', 'K8S_AUTH_HOST') }}"
+
+    - name: Does this EE have kubevirt.core and can it reach the API?
+      kubevirt.core.kubevirt_vm_info:
+        namespace: default
+      register: vms
+      ignore_errors: true
+
+    - name: VM names found
+      ansible.builtin.debug:
+        msg: "{{ vms.resources | default([]) | map(attribute='metadata.name') | list }}"
