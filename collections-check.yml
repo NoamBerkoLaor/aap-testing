@@ -1,0 +1,12 @@
+- name: Which collections can the job see?
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: List kubernetes and kubevirt collections
+      ansible.builtin.shell: ansible-galaxy collection list 2>&1 | grep -E "kubevirt|kubernetes|^#" || true
+      register: out
+      changed_when: false
+
+    - name: Show it
+      ansible.builtin.debug:
+        var: out.stdout_lines
