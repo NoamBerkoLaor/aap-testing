@@ -1,0 +1,11 @@
+- name: Show what each host sees
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Show the host, its groups and its variables
+      ansible.builtin.debug:
+        msg:
+          host: "{{ inventory_hostname }}"
+          groups: "{{ group_names }}"
+          greeting: "{{ greeting | default('not set') }}"
+          color: "{{ color | default('not set') }}"
