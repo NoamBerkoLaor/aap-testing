@@ -1,0 +1,24 @@
+- name: Which K8S_AUTH variables does the job get?
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Show which variables are set (never their values)
+      ansible.builtin.debug:
+        msg: "{{ item }} is {{ 'SET' if lookup('ansible.builtin.env', item) else 'not set' }}"
+      loop:
+        - K8S_AUTH_HOST
+        - K8S_AUTH_API_KEY
+        - K8S_AUTH_VERIFY_SSL
+        - K8S_AUTH_SSL_CA_CERT
+        - K8S_AUTH_KUBECONFIG
+
+    - name: Show the non-secret values
+      ansible.builtin.debug:
+        msg: >-
+          host={{ lookup('ansible.builtin.env', 'K8S_AUTH_HOST') }}
+          verify_ssl={{ lookup('ansible.builtin.env', 'K8S_AUTH_VERIFY_SSL') }}
+          ca_file_exists={{ lookup('ansible.builtin.env', 'K8S_AUTH_SSL_CA_CERT') is file }}
+
+    - name: Keep the pod alive so it can be inspected
+      ansible.builtin.command: sleep 90
+      changed_when: false
