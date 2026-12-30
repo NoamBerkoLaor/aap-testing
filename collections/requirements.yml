@@ -1,7 +1,2 @@
 collections:
-  - name: https://github.com/ansible-collections/kubernetes.core.git
-    type: git
-    version: 6.6.1
-  - name: https://github.com/kubevirt/kubevirt.core.git
-    type: git
-    version: 2.3.0
+  - name: kubevirt.core
