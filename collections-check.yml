@@ -10,3 +10,16 @@
     - name: Show it
       ansible.builtin.debug:
         var: out.stdout_lines
+
+    - name: Check the Python side
+      ansible.builtin.shell: |
+        python3 -c "import sys; print('python', sys.version.split()[0])"
+        python3 -c "import kubernetes; print('kubernetes', kubernetes.__version__)" 2>&1
+        python3 -c "import websocket; print('websocket-client', websocket.__version__)" 2>&1
+        python3 -c "import ansible; print('ansible-core', ansible.release.__version__)" 2>&1
+      register: py
+      changed_when: false
+
+    - name: Show the Python side
+      ansible.builtin.debug:
+        var: py.stdout_lines
